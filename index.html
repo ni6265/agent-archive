@@ -1207,6 +1207,19 @@
   /* 公开展示的默认档案：所有访客首次打开都会看到这份数据 */
   var DEFAULT_AGENTS = [
     {
+      id: 'demo-penalty-game',
+      name: '伯纳乌点球大战',
+      category: '内容创作',
+      status: '正在使用',
+      started: '2026-11',
+      url: 'https://ni6265.github.io/agent-archive/penalty-game/',
+      purpose: '伯纳乌点球互动游戏：滑动方向定落点、滑动快慢定球速，滑太快会打飞，门将等概率扑左中右。5 球一局、三档难度，还有练习模式。',
+      effect: '已更新到最新版：真实照片贴图的球场看台和草皮，球网改成粗绳菱形大网眼，后网、顶网和两侧网都看得清。',
+      metric: '5 球一局',
+      createdAt: '2026-11-26T12:09:34.000Z',
+      updatedAt: '2026-12-17T04:41:27.000Z'
+    },
+    {
       id: 'demo-mlp-learning',
       name: 'MLP 学习参数 · 外卖议事厅学习篇',
       category: '数据分析',
@@ -1416,6 +1429,12 @@
       var data = JSON.parse(raw);
       if (Array.isArray(data)) {
         state.agents = data.map(normalizeAgent);
+        DEFAULT_AGENTS.forEach(function (demo) {
+          var exists = state.agents.some(function (a) { return a.id === demo.id; });
+          if (!exists && demo.id.indexOf('demo-') === 0) {
+            state.agents.unshift(normalizeAgent(demo));
+          }
+        });
       }
     } catch (err) {
       state.agents = [];
